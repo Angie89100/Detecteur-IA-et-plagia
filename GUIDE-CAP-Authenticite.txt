@@ -1,0 +1,158 @@
+CAP-AUTHENTICITÉ — VERSION 4
+Guide d'utilisation et d'installation (Windows / GitHub Pages)
+
+1. MODE LOCAL — SANS COMPTE NI ABONNEMENT
+Double-cliquez sur CAP-Authenticite.html et ouvrez-le avec Edge ou Chrome récent.
+L’application s’ouvre sur un document vide. Cliquez sur « Exemple guidé » pour charger le cas fictif de la GPEC. Lorsque vous remplacez entièrement cet exemple par un document personnel, ses sources fictives et son intitulé sont retirés.
+Importez un TXT, DOCX (Word) ou PDF contenant une couche de texte. Le moteur PDF.js est embarqué dans le fichier HTML : aucune transmission du PDF à un service externe. Un scan/photo sans couche de texte nécessite un OCR préalable.
+Ajoutez une ou plusieurs sources (PDF/DOCX/TXT ou texte copié depuis les documents autorisés).
+Le profil automatique propose un type d’écrit à partir de marqueurs textuels (sans modèle IA). Vous pouvez le modifier ou choisir le profil selon le type de document (courrier administratif, mémoire, synthèse,
+évaluation, cours, rapport, document juridique, candidature, article, communication ou texte libre).
+Lancez l’analyse. Les onglets Original, Copie annotée, Copie corrigée, Avant/Après, Par paragraphes et Diagnostic
+& conseils sont disponibles. Les boutons PDF et Word produisent des fichiers PDF et DOCX.
+Pour les caractères qui ne sont pas pris en charge par la police PDF standard, l’application
+ouvre une fenêtre d’impression Unicode : choisissez Enregistrer au format PDF.
+Les annotations dans les exports sont colorées. Lorsque plusieurs signaux se superposent,
+la couleur prioritaire est IA externe, correspondance exacte, proximité lexicale puis indice de style.
+Les exports ne rétablissent pas la mise en page initiale du document Word/PDF.
+
+La copie corrigée est un brouillon modifiable. Sélectionnez les corrections une par une ;
+le bouton Appliquer remplace le brouillon par la sélection. Vous pouvez vérifier le brouillon
+contre le même corpus et ajouter des notes de vérification à sa fin, sans inventer de citations.
+Dans Diagnostic & conseils, des recommandations rappellent comment vérifier les références,
+attribuer les idées empruntées, vérifier les faits et développer une analyse personnelle.
+Ce ne sont pas des propositions destinées à faire baisser un score artificiellement.
+L'original est conservé dans le navigateur pendant l'utilisation ; rien n'est envoyé automatiquement.
+
+Légende : rose = correspondance textuelle exacte, bleu = ressemblance lexicale,
+orange = expression rédactionnelle générique (ne constitue pas une détection IA),
+violet = passage classé IA par le modèle externe Copyleaks après un appel réel.
+
+Le mode manuel « Préparer des recherches » génère des requêtes à ouvrir individuellement.
+Le texte de chaque extrait ne sera envoyé au moteur de recherche que si vous autorisez
+l'envoi et cliquez sur le lien. Les résultats doivent être lus et les sources utiles ajoutées au corpus.
+Le mode local ne possède pas de base mondiale de documents ni de modèle préentraîné d'IA.
+
+2. MODE CONNECTÉ — FACULTATIF
+Le serveur Python fourni accepte les mêmes fonctions locales et ajoute deux connecteurs :
+- Copyleaks AI Text Detector : service externe de classification IA, en français.
+- Brave Search : interrogation d'un index Internet sur 4 extraits maximum par analyse,
+  puis comparaison avec les extraits textuels renvoyés (5 résultats maximum par requête).
+  Les liens d'origine permettent de vérifier et d'ajouter la page complète au corpus.
+
+Vous devez obtenir vos propres identifiants API. Les deux comptes externes sont indépendants. Le correcteur LanguageTool local décrit plus bas ne nécessite pas de clé API.
+Des crédits ou une souscription peuvent être nécessaires. Aucune clé n'est incluse.
+Ne placez jamais ces clés dans le HTML, dans un dépôt GitHub ou dans une conversation publique.
+
+PRÉREQUIS
+- Python 3.10+ installé sur Windows.
+- Décompresser le ZIP dans un dossier de votre choix.
+- Ouvrir PowerShell dans ce dossier.
+
+CONFIGURER LE DÉTECTEUR IA (FACULTATIF)
+Créer un compte et une clé API Copyleaks :
+https://docs.copyleaks.com/get-started/quickstart
+Dans PowerShell, saisissez ces commandes puis répondez lorsque les valeurs sont demandées :
+  $env:COPYLEAKS_EMAIL = Read-Host "Adresse du compte Copyleaks"
+  $env:COPYLEAKS_API_KEY = Read-Host "Clé API Copyleaks"
+Les valeurs ne figurent pas dans le fichier HTML. Elles restent dans cette session PowerShell.
+Attention : Read-Host affiche la saisie ; utilisez un poste privé, ne partagez pas votre écran.
+
+CONFIGURER LA RECHERCHE WEB (FACULTATIF)
+Créer une clé Brave Search API :
+https://api-dashboard.search.brave.com/documentation/quickstart
+  $env:BRAVE_SEARCH_API_KEY = Read-Host "Clé Brave Search API"
+
+Si vous n'activez qu'un service, seul celui-ci sera disponible.
+Sans clés, le serveur fonctionne en mode local.
+
+DÉMARRER
+Toujours dans le même PowerShell, dans le dossier décompressé :
+  py -3 serveur-cap-authenticite.py
+Si la commande py n'existe pas, utiliser :
+  python serveur-cap-authenticite.py
+
+Ouvrir http://127.0.0.1:8765 dans Edge ou Chrome.
+Le bandeau indique quels connecteurs sont configurés (cela ne valide pas les identifiants).
+Cocher l'autorisation de transfert uniquement si le texte peut légitimement être transmis.
+Cliquer sur « Recherche automatique » ou « Lancer le détecteur IA ».
+L'API IA n'est pas appelée automatiquement et une analyse réelle peut consommer des crédits.
+Pour fermer : Ctrl+C dans PowerShell. Fermer la session PowerShell pour supprimer ses variables d'environnement.
+
+2 BIS. CORRECTION GRAMMATICALE AVANCÉE (FACULTATIVE, LOCALE)
+Le correcteur de base contient des règles de français. Pour une vérification grammaticale
+plus approfondie, installez votre propre serveur LanguageTool sur votre ordinateur.
+Instructions officielles : https://dev.languagetool.org/http-server
+Installez la version de Java demandée par la distribution LanguageTool et téléchargez
+la version autonome selon ces instructions. Décompressez LanguageTool, ouvrez PowerShell
+dans son dossier et démarrez son serveur HTTP (sans option --public) :
+  java -cp languagetool-server.jar org.languagetool.server.HTTPServer --port 8081
+Laissez cette fenêtre ouverte, démarrez également le serveur CAP-Authenticité (étape 2),
+ouvrez http://127.0.0.1:8765, analysez le texte et utilisez le bouton
+« Correction avancée (LanguageTool local) » dans la copie corrigée.
+Le serveur CAP appelle exclusivement 127.0.0.1:8081 ; aucune requête de correction
+n’est dirigée vers l’API publique de LanguageTool. Les propositions supplémentaires
+restent décochées jusqu’à ce que vous décidiez de les appliquer. Le texte définitif
+n'est pas modifié sans votre validation. Le moteur LanguageTool n'est pas fourni dans ce pack.
+Les documents très longs sont traités par blocs, ce qui peut limiter les contrôles de contexte.
+
+3. HÉBERGEMENT GITHUB PAGES
+Le fichier CAP-Authenticite.html est autonome. Renommez-le index.html avant publication
+si vous souhaitez qu'il soit la page d'accueil.
+Les fonctions locales et les recherches manuelles fonctionneront sur GitHub Pages.
+Le serveur Python est volontairement limité à l'ordinateur local. GitHub Pages
+n'exécute pas le serveur. Pour une version connectée accessible au public, il faut
+un véritable hébergement serveur avec authentification, quotas et protection des clés.
+Ne publiez pas le serveur local directement sur Internet.
+
+4. COMMENT INTERPRÉTER LE RAPPORT
+Le pourcentage exact est la proportion des mots de la copie appartenant à des suites
+identiques d'au moins 6 mots dans le corpus choisi, sans double comptage.
+Les documents dont la séquence de mots est identique à la copie (à la casse et à la ponctuation près) sont signalés et exclus des taux par défaut. Vous pouvez les inclure volontairement. Les sources identiques entre elles sont aussi dédupliquées. Si aucune source indépendante ne reste, le taux est affiché comme non mesuré, et non comme 0 % ou un verdict de plagiat.
+Les ressemblances lexicales comparent les passages sur leur vocabulaire normalisé
+(coefficient de Dice >= 74 %, ou >= 67 % avec proximité des paires de mots >= 48 %, au moins 5 termes significatifs communs, et contrôle du vocabulaire supplémentaire hors correspondances exactes).
+Ce n'est pas une analyse sémantique complète : une reformulation profonde peut être manquée.
+Le taux supplémentaire est calculé hors mots déjà comptés dans les correspondances exactes.
+L’onglet Par paragraphes découpe les longs paragraphes en blocs, indique les mots associés aux correspondances et aux ressemblances supplémentaires, les indices de style, les corrections et les plages classées IA si le service a fourni des emplacements. Il est possible de filtrer et d’exporter ces blocs en PDF et DOCX.
+Le score externe IA correspond à la part des mots classés IA par le modèle Copyleaks. Les documents longs sont découpés et le score combiné est une moyenne pondérée approximative. Une analyse incomplète ne produit pas de nouveau score.
+Ce n'est pas la probabilité que l'ensemble de la copie ait été écrit par une IA.
+Il existe des faux positifs et des faux négatifs, même pour des détecteurs spécialisés.
+Si le fournisseur ne renvoie pas de score valide, aucun chiffre n'est affiché.
+Les citations correctes, les textes juridiques, les définitions et les formulations
+administratives peuvent légitimement présenter des similitudes.
+Ne pas utiliser ce rapport comme preuve unique d'une fraude.
+
+Les résultats de recherche ne correspondent qu'aux extraits indexés retournés par
+Brave Search et aux requêtes effectivement terminées. Les bases privées ne sont pas couvertes.
+L’import DOCX extrait les paragraphes du document principal sans mise en forme. L’import PDF exploite le texte disponible ; les colonnes, tableaux, formules et scans peuvent nécessiter une relecture ou un OCR. Les exports PDF et Word reproduisent le texte, non le graphisme initial.
+Les corrections linguistiques locales reposent sur des règles limitées ; LanguageTool local peut élargir les propositions après installation. Toutes les corrections doivent être relues.
+
+5. CONFIDENTIALITÉ
+L’alerte de confidentialité recherche localement certains identifiants et contextes
+personnels, médicaux ou RH. Elle ne trouve pas toutes les données personnelles.
+La fonction « Préparer la copie masquée » remplace certains identifiants détectés dans une
+copie distincte, sans toucher à l’original ; elle ne constitue pas une anonymisation complète.
+La présence de données médicales, d’identités ou de faits individuels peut subsister :
+relisez le document et préférez le mode local. Les deux autorisations d’envoi externe
+sont réinitialisées lorsque le texte ou le corpus est modifié. Si un signal sensible est détecté,
+une seconde confirmation est requise avant une recherche manuelle ou un appel externe.
+
+Le serveur local stocke temporairement la clé d'accès Copyleaks en mémoire et ne journalise pas
+le contenu des documents. Lors des appels externes, Copyleaks reçoit le texte complet et
+Brave Search reçoit les extraits sélectionnés. Les politiques des prestataires s'appliquent.
+Ne transmettez pas de dossiers médicaux, RH, scolaires ou administratifs confidentiels
+sans permission et sans avoir vérifié les obligations de protection des données.
+
+6. ÉTAT DES TESTS
+Les algorithmes locaux ont été testés sur des cas fictifs de doubles imports, de désactivation du consentement, de masquage d’identifiants, de détection de profil, d’analyse par paragraphes et de reprises exactes,
+de vocabulaire réorganisé, de non-double-comptage et de corrections.
+Les connecteurs externes ont été testés avec des réponses simulées, pas avec des comptes payants ni des identifiants réels. Le correcteur LanguageTool nécessite une installation réelle à tester. Les exports PDF/DOCX ont été ouverts avec des lecteurs de fichiers et le moteur PDF.js embarqué a été testé sur un PDF texte ; le parcours complet dans Edge/Chrome n’a pas été testé ; les manipulations de la V4 ont été vérifiées dans un environnement DOM simulé. Le serveur ne s'ouvre que sur localhost.
+Les résultats réels restent à vérifier avec vos propres clés et documents autorisés.
+
+Documentation officielle :
+https://docs.copyleaks.com/reference/actions/writer-detector/check/
+https://docs.copyleaks.com/reference/actions/miscellaneous/ai-detection-supported-languages/
+https://docs.copyleaks.com/guides/display/build-custom-report
+https://api-dashboard.search.brave.com/documentation/services/web-search
+
+Licence PDF.js embarqué : Apache 2.0, Mozilla Foundation ; texte de licence inclus dans PDFjs-LICENSE.txt.

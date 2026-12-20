@@ -1,0 +1,71 @@
+CAP-AUTHENTICITÉ V4 — ACTIVER LES MOTEURS EXTERNES FACILEMENT
+=========================================================
+
+1. Créez vos propres accès aux services, si souhaité :
+
+RECHERCHE INTERNET (Brave Search API)
+https://api-dashboard.search.brave.com/documentation/quickstart
+- Créer un compte et confirmer son adresse e-mail.
+- Activer l'offre Search et vérifier les conditions de paiement.
+- Selon le tarif publié lors de la préparation de ce pack : 5 USD de crédits
+  renouvelés chaque mois (1 000 requêtes Search à 5 USD/1 000).
+  Une carte bancaire est nécessaire. Consultez le centre d'aide du fournisseur
+  pour définir un montant prépayé de 0 USD si vous souhaitez rester dans les
+  crédits promotionnels, puis vérifiez que la configuration vous convient.
+- Dans API Keys, créer une clé nommée CAP-Authenticite.
+- Copier et conserver cette clé dans un gestionnaire de mots de passe.
+
+DÉTECTEUR IA (Copyleaks)
+https://docs.copyleaks.com/get-started/quickstart/
+- Créer un compte de développeur API et récupérer la clé API.
+- Vérifier le nombre de crédits et les conditions du compte API. Les offres
+  grand public et l'accès API ne doivent pas être confondus.
+- Une analyse réelle du texte utilise des crédits (tarif publié : 1 crédit
+  par 250 mots ou fraction de 250 mots). Pour 6 979 mots, environ 28 crédits
+  si le document tient dans une seule analyse. Le prix monétaire du crédit
+  dépend de l'offre. Aucun achat n'est réalisé par l'assistant.
+
+2. Extrayez TOUT le fichier ZIP dans un nouveau dossier, par exemple
+   Téléchargements\CAP-Authenticite-Connexion.
+
+3. Windows : double-cliquez sur ACTIVER-CONNEXION.cmd
+   Python 3.10 ou supérieur doit être installé.
+   https://www.python.org/downloads/windows/
+   Sur les autres systèmes, lancez python3 assistant-connexion.py depuis le dossier.
+
+4. Le lanceur permet d'activer les services séparément.
+   Répondez o (oui) ou n (non). Collez vos clés lorsque demandé :
+   leur saisie est masquée. Ne les envoyez pas dans ChatGPT.
+   Brave : vous pouvez autoriser UNE recherche publique de test, utilisée
+   sur votre quota. Copyleaks : le contrôle vérifie la connexion et le solde de
+   crédits sans soumettre de document ni faire de scan IA payant.
+
+5. Le navigateur s'ouvre automatiquement sur http://127.0.0.1:8765/
+   Si rien ne s'ouvre, collez cette adresse dans Edge ou Chrome.
+   Vous ne devez plus ouvrir le HTML via file:///C:/Users/... lorsqu'un service
+   externe est requis. Gardez la fenêtre du serveur ouverte.
+
+6. Dans CAP-Authenticité, vérifiez le bandeau Serveur local.
+   Chargez un exemple non confidentiel, lancez l'analyse locale,
+   cochez l'autorisation uniquement si le texte peut être transmis, puis cliquez
+   sur Recherche automatique ou Lancer le détecteur IA.
+   La recherche automatique effectue jusqu'à 4 requêtes à partir d'extraits
+   sélectionnés et compare les extraits retournés. Le détecteur IA externe
+   transmet le texte, et son utilisation réelle peut consommer des crédits.
+   Une recherche Web n'est PAS une analyse d'une base mondiale de plagiat.
+   Les résultats de détection IA ne sont PAS une preuve d'origine du texte.
+
+7. À la fin, appuyez sur Ctrl+C dans la fenêtre du serveur pour l'arrêter.
+   Les clés ne sont pas sauvegardées : relancez le fichier et ressaisissez-les
+   lors d'une nouvelle session. Ne publiez jamais les clés sur GitHub.
+
+Important : le serveur est volontairement accessible uniquement depuis votre
+ordinateur. Le mode GitHub Pages reste autonome pour les analyses locales.
+Pour proposer les moteurs externes à des tiers sur Internet, il faudrait
+héberger un backend sécurisé, avec authentification, quotas et protection
+des données. Ne pas exposer ce serveur de test au réseau public.
+
+Les connecteurs ont été validés sur réponses simulées ; le lanceur vérifie
+les accès réels lorsque vous entrez vos propres identifiants. Le contrôle
+Copyleaks ne garantit pas qu'un scan réel sera accepté : solde et autorisations
+peuvent évoluer.
