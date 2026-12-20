@@ -1,0 +1,9 @@
+# Exemple à adapter uniquement pour une instance privée auto-hébergée.
+use_default_settings: true
+search:
+  formats:
+    - html
+    - json
+server:
+  secret_key: "REMPLACEZ_PAR_UN_SECRET_ALEATOIRE_LONG"
+  limiter: false

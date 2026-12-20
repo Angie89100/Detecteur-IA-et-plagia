@@ -1,0 +1,219 @@
+CAP-AUTHENTICITÉ V7 EXPERT — ÉDITION GRATUITE
+======================================
+Pour Windows 10/11, usage personnel. Pas d'abonnement à CAP, Brave, Copyleaks ou Compilatio.
+Utilisez votre connexion Internet et votre PC existants : les logiciels sont gratuits,
+mais l'électricité, la connexion et l'espace disque ne sont pas fournis.
+
+DÉMARRAGE (la première fois)
+1. Extrayez TOUT le ZIP dans un nouveau dossier. Ne lancez pas depuis le ZIP.
+2. Si Python n'est pas installé, téléchargez Python 3.11 ou 3.12 64 bits :
+   https://www.python.org/downloads/windows/ (cochez Add Python to PATH).
+3. Double-cliquez sur DEMARRER-CAP.cmd. Choisissez Tavily (1), Exa (2), SearXNG (3)
+   ou sans moteur Web (4, HAL/Crossref restent disponibles sur demande). Le navigateur ouvre http://127.0.0.1:8765/.
+4. Ne fermez pas la fenêtre noire tant que vous utilisez CAP. Ctrl+C pour arrêter.
+   Si le port est occupé, arrêtez la version précédente avant de relancer.
+5. CAP-Authenticite.html s'ouvre aussi directement sans serveur, mais dans ce cas seuls
+   l'analyse documentaire, les corrections de base, les recherches manuelles et les exports fonctionnent.
+
+A. RECHERCHE INTERNET AUTOMATIQUE — TAVILY (recommandé)
+https://app.tavily.com/ — créez un compte GRATUIT, sans carte bancaire.
+Copiez votre clé API dans la console (saisie masquée). Ne la partagez jamais par chat,
+ne la publiez pas sur GitHub. Pas de clé stockée sur disque ou envoyée au navigateur.
+Vous avez 1 000 crédits par mois selon l'offre officielle du 20/12/2026.
+CAP utilise uniquement la recherche basic (pas les fonctionnalités premium), avec 4 requêtes dans le module de base ou jusqu’à 24 dans l’Atelier expert,
+220 caractères maximum par requête et 5 résultats par requête. Pas de recharge.
+Ne renseignez aucune carte et n'activez pas une offre payante. CAP ne sait pas certifier
+le type de compte associé à une clé. Si le quota s'épuise, attendez son renouvellement,
+choisissez une autre offre gratuite ou effectuez une recherche manuelle.
+Tarifs et compte : https://docs.tavily.com/sdk/javascript/quick-start
+API : https://docs.tavily.com/documentation/api-reference/endpoint/search
+
+B. AUTRE MOTEUR — EXA STARTER
+https://dashboard.exa.ai/ — choisir STARTER gratuit, sans moyen de paiement.
+Crédits récurrents de 10 USD par mois selon la page des tarifs actuelle ; la quantité
+réelle dépend des requêtes et extraits utilisés. CAP envoie des recherches Lite.
+Même précaution : pas de carte, pas de passage à un plan payant.
+https://exa.ai/pricing/ ; https://exa.ai/docs/reference/search
+Pour changer de moteur, arrêtez le serveur (Ctrl+C), relancez DEMARRER-CAP et choisissez.
+
+C. SearXNG — OPTION AVANCÉE, SANS COMPTE NI CLÉ
+Logiciel libre auto-hébergé. Vous devez l'installer vous-même sur le PC ou WSL2/Docker
+(personnel, vérifier les conditions et compatibilité). Guide officiel :
+https://docs.searxng.org/admin/installation-docker.html
+Configurez une instance accessible uniquement localement (127.0.0.1:8080),
+activez le format JSON dans settings.yml sous search.formats (html et json).
+N'exposez pas votre serveur à Internet. Exemple de configuration minimale dans
+SEARXNG-settings-exemple.yml : changez impérativement la clé secrète et suivez le guide.
+Test : http://127.0.0.1:8080/search?q=France&format=json
+Choisissez ensuite 3 au démarrage CAP. Certaines recherches peuvent être bloquées par
+les moteurs en amont. Ce n'est pas un accès illimité ou garanti aux résultats Google.
+https://docs.searxng.org/dev/search_api.html
+
+D. DÉTECTEUR IA EXPÉRIMENTAL LOCAL — FACULTATIF
+Fermez CAP. Double-cliquez INSTALLER-IA.cmd. Autorisez le téléchargement uniquement
+si vous souhaitez expérimenter le modèle. Python crée un environnement isolé .venv,
+installe PyTorch CPU, Transformers et télécharge une seule version du modèle (~450 Mo,
+plus les logiciels ; prévoyez 5 Go libres et de préférence 8 Go de RAM ou plus).
+Le téléchargement peut prendre du temps. Si l'installation échoue, l'analyse de base
+reste disponible. L'installation teste le chargement du modèle ; puis relancez CAP.
+Modèle : ALMAnaCH (Inria), camemberta-chatgptdetect-noisy, révision 0978fca.
+https://huggingface.co/almanach/camemberta-chatgptdetect-noisy
+Classes HUMAN (0) et CHATGPT (1) vérifiées dans le fichier de configuration publié.
+Modèle de recherche de 2023 ; usage personnel expérimental uniquement, pas en production
+ni pour sanctionner une personne. Modèle non validé pour tous les genres de documents,
+ni tous les modèles IA modernes. Le texte n'est pas envoyé au fournisseur de modèle.
+Le traitement local découpe en blocs d'environ 140 mots, de maximum 512 tokens.
+Les blocs dont le score CHATGPT atteint 0,90 sont signalés en violet. Le seuil n'a pas
+été calibré pour vos textes ; le taux affiché est une couverture des mots signalés,
+PAS une probabilité que l'auteur ait recours à l'IA. Même 0 % ne garantit pas une origine
+humaine et 100 % ne prouve pas une origine IA. Les textes de moins de 70 mots sont refusés.
+Ce modèle est conçu pour le français. Les longs documents peuvent prendre plusieurs minutes.
+L'analyse de style seule n'est pas un détecteur IA.
+
+E. CORRECTEUR GRAMMATICAL AVANCÉ — LANGUAGETOOL LOCAL (facultatif)
+Les règles de base intégrées sont immédiatement actives. Pour des règles supplémentaires
+installez Java 17 ou plus récent (p. ex. Eclipse Temurin, https://adoptium.net/temurin/releases/),
+et le serveur LanguageTool autonome, et non son application Windows ou son abonnement.
+https://dev.languagetool.org/http-server ; https://dev.languagetool.org/java-api
+Téléchargez et extrayez les fichiers LanguageTool dans un sous-dossier nommé LanguageTool
+à côté de DEMARRER-CAP.cmd. Le lanceur recherche languagetool-server.jar et propose de
+le démarrer sur le port 8081 si java est accessible. Vous pouvez aussi démarrer le serveur
+manuellement depuis son répertoire :
+java -cp languagetool-server.jar org.languagetool.server.HTTPServer --port 8081
+Ne passez pas --public. Dans CAP, onglet Copie corrigée, Correction avancée. Les règles
+IA premium/nuage LanguageTool ne sont pas fournies. Relisez avant d'appliquer les corrections.
+
+F. UTILISER CAP
+1. Importez un PDF texte, un DOCX ou un TXT, ou collez le texte. Les PDF image nécessitent
+   un OCR préalable. DOC (ancien format Word) non pris en charge : convertissez en DOCX.
+2. Choisissez le type (courrier, évaluation, mémoire, synthèse, cours, etc.) et Lancez l'analyse.
+3. Ajoutez vos propres sources de comparaison. Un double import est écarté par défaut.
+4. Pour une recherche Internet, cochez l'autorisation après avoir vérifié l'absence de
+   données sensibles, puis Recherche automatique : les extraits exacts sont affichés avant envoi.
+   Si le texte est confidentiel, restez hors ligne ou masquez-le soigneusement.
+5. Pour l'IA locale, cliquez sur Lancer le détecteur IA (ne nécessite pas d'accord d'envoi externe).
+6. Consultez la copie annotée et les sources : rose = exact, bleu = proximité lexicale,
+   orange = style, violet = bloc signalé par le modèle de recherche. Corrigez la langue
+   et vérifiez les citations et les références. Ne réécrivez pas juste pour faire baisser un score.
+7. Exportez Word/PDF, consultez la copie corrigée et la comparaison avant/après.
+Les taux de similarité sont LIMITÉS au corpus et aux extraits retournés par les recherches.
+Ils ne sont pas des taux de plagiat exhaustifs. Attention aux citations, aux expressions usuelles
+et aux extraits génériques. Le service peut trouver zéro source sans garantir l'originalité.
+
+VALIDATION DE CETTE VERSION
+Les tests de la logique et de l'interface ont été effectués avec des réponses de test simulées.
+Les clés personnelles, les services externes en conditions réelles, l'installation Windows
+et le calcul réel par le modèle téléchargé n'ont pas été vérifiés ici. Le guide indique
+comment les contrôler sur votre PC. Les offres gratuites peuvent changer. Pas d'abonnement
+créé par CAP. N'activez aucun moyen de paiement si vous souhaitez rester à zéro euro.
+
+
+G. NOUVEAUTÉS V7 — ATELIER EXPERT
+=================================
+La V7 conserve les fonctions de correction, comparaison et export de la V5. Elle ajoute
+des outils de recherche, de contrôle documentaire et de préparation juridique. Aucun
+abonnement CAP n'est requis. L'installation des poids est facultative.
+
+1. Recherche approfondie (Internet).
+   Dans Atelier Expert > Recherche approfondie, choisissez l'index et le nombre de
+   requêtes. Préparer les requêtes ne transmet rien. Relisez/modifiez/supprimez les
+   extraits ; cochez les autorisations dans la section précédente, puis recherchez.
+   Le moteur Web choisi au démarrage nécessite une configuration ; HAL et Crossref
+   ne nécessitent aucune clé CAP. Ils retournent des notices/résumés, pas toutes les
+   publications. Sélectionnez les résultats pertinents. Pour Tavily uniquement,
+   vous pouvez extraire jusqu'à 10 pages publiques sélectionnées (60 000 caractères
+   au plus par page ; les pages/accès bloqués peuvent échouer). L'extraction est
+   décomptée du quota ; ne dépassez pas votre quota gratuit. Cliquez ensuite sur
+   Ajouter au corpus pour recalculer la copie annotée.
+   Sources : https://api.archives-ouvertes.fr/docs/
+             https://www.crossref.org/documentation/retrieve-metadata/rest-api/
+             https://docs.tavily.com/documentation/api-reference/endpoint/extract
+   Limites : 24 requêtes Web / 6 académiques par recherche, 60 résultats au plus,
+   30 sources indépendantes dans le corpus ; 40 000 mots par copie, 60 000 par
+   source, 180 000 au total. Internet ne couvre pas les bases privées, copies non
+   publiées, pages fermées et publications accessibles uniquement par abonnement.
+
+2. Modèles supplémentaires (en local).
+   Fermez CAP. Double-cliquez sur INSTALLER-MODELES-V7.cmd.
+   Choix 1 : CamemBERTa ; choix 2 : XLM-R ; choix 3 : MiniLM ; choix 4 : les trois.
+   Python 3.12 64 bits est recommandé. Prévoir au minimum 8 Go libres pour
+   l'installation complète, de préférence 16 Go de RAM ; les calculs CPU peuvent
+   prendre plusieurs minutes. Les poids ne sont PAS fournis dans le ZIP.
+   CamemBERTa : français. XLM-R : français/anglais, modèle de recherche.
+   https://huggingface.co/almanach/camemberta-chatgptdetect-noisy
+   https://huggingface.co/almanach/xlmr-chatgptdetect-noisy
+   MiniLM : rapprochement sémantique multilingue (50 langues).
+   https://huggingface.co/sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+   Respectez les conditions de mise à disposition de chaque modèle ; les deux
+   détecteurs ALMAnaCH sont expérimentaux, à usage de recherche/personnel.
+   Relancez CAP. Dans le module IA & similitudes, utilisez XLM-R puis MiniLM.
+   Le premier modèle CamemBERTa se lance dans la section Détecteur IA existante.
+   Les scores CamemBERTa et XLM-R sont des couvertures de blocs signalés au
+   seuil 0,90, pas des probabilités d'origine. Le consensus mesure des plages
+   signalées par les deux ; leur entraînement proche interdit d'en faire deux
+   preuves indépendantes. Les modèles ne reconnaissent pas tous les textes
+   ChatGPT, Claude, Gemini, Mistral, DeepSeek, etc., ni les versions futures.
+   MiniLM compare des passages distincts d'environ 32 mots, 128 tokens maximum.
+   La couverture réellement analysée est indiquée. Limites : 800 blocs de copie
+   et 1 200 blocs de corpus, répartis entre les sources. Un cosinus élevé est
+   une proximité de sens, non un taux de plagiat. Réglez le seuil, 0,82 par
+   défaut (expérimental). Relisez deux extraits côte à côte.
+   Le vert signale les passages sémantiques ; le violet bordé signale XLM-R.
+
+3. Atelier juridique MBA Juriste d'entreprise, niveau 7.
+   35 domaines de relecture organisés par fondamentaux et blocs professionnels.
+   Programme public Studi, référentiels RNCP 36588 (ancien) et 40844 (actuel).
+   https://www.studi.com/fr/formation/juridique/mba-juriste-dentreprise
+   https://www.francecompetences.fr/recherche/rncp/36588/
+   https://www.francecompetences.fr/recherche/rncp/40844/
+   Sélectionnez un bloc ou un domaine ; collez facultativement votre consigne.
+   La grille repère des termes dans votre copie et propose des contrôles de
+   méthode. Cochez uniquement après vérification humaine. La consigne et les
+   résultats restent locaux. Il n'y a pas de correction automatique du fond,
+   ni de note officielle ; vérifiez la règle en vigueur à la date des faits.
+   Les liens officiels invitent à consulter les textes, pas à se fier à une
+   citation ou une décision générée. Les cours privés Studi ne sont ni copiés
+   ni accessibles à CAP ; les grilles sont des créations pédagogiques.
+
+4. Références et provenance.
+   Repérez certains DOI, URL, articles, numéros de textes et jurisprudences.
+   La détection par motifs n'est pas exhaustive. Pour un DOI, le bouton
+   Crossref transmet uniquement l'identifiant après autorisation. La
+   confirmation des métadonnées ne confirme pas le raisonnement ni la citation.
+   Comparez un autre écrit d'origine connue : mesures descriptives et
+   correspondances exactes ; ne pas en déduire une identité d'auteur.
+
+5. Centre de tests.
+   Fournissez de 1 à 6 exemples authentifiés de chaque origine, humains et IA,
+   de 70 à 2 000 mots chacun, séparés par une ligne contenant ---.
+   Le seuil documentaire expérimental est 50 % de mots signalés ; le seuil
+   du modèle par bloc reste 0,90. Consultez faux positifs et faux négatifs.
+   Les échantillons restent locaux. Ce petit test n'établit aucune fiabilité
+   universelle. Testez notamment des copies juridiques humaines, et des textes
+   de plusieurs IA, en séparant les exemples de réglage et de validation.
+
+6. Export.
+   Téléchargez le rapport Expert Word ou PDF : sources, passages similaires,
+   résultats des modèles calculés, grille juridique et références repérées.
+   Les exports copie annotée, corrigée, originale et rapport par paragraphes
+   restent disponibles. Les détails de l'export Expert sont limités aux 100
+   premiers passages de chaque catégorie ; les annotations couvrent les plages
+   renvoyées. Les résultats restent en mémoire, non sauvegardés automatiquement.
+
+BILAN DES TESTS V7
+==================
+Vérifications effectuées : syntaxe JavaScript/Python, démarrage de l'interface
+en DOM simulé, comparaison exacte, cas juridique, DOI et références repérés,
+exports OOXML/PDF, serveur HTTP local et refus d'origine distante, requêtes
+Web/HAL/Crossref et réponses d'inférence simulées, offsets UTF-16.
+Non vérifiés : installation sur Windows, téléchargements réels des modèles,
+inférence réelle des modèles, réponse en direct des services avec votre clé,
+rendu complet dans votre navigateur. Les offres gratuites sont susceptibles
+d'évoluer. Ne fournissez pas de carte bancaire, n'activez pas de plan payant.
+
+IMPORTS V7 : PDF texte, DOCX (corps, notes, en-têtes et pieds), ODT, PPTX
+(slides et notes), XLSX (cellules et valeurs enregistrées), TXT, MD, CSV, TSV.
+Import TEXTUEL seulement : le formatage, les images, équations, calculs et
+éléments incorporés ne sont pas interprétés. L’ordre visuel n’est pas garanti.
+Les PDF scannés, images, fichiers DOC/XLS/PPT anciens demandent une conversion
+ou un OCR préalable. Limite 25 Mo par fichier ; archives XML 18 Mo extraits.
